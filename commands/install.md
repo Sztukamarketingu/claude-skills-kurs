@@ -61,7 +61,7 @@ Poczekaj na potwierdzenie.
 Pokaż użytkownikowi dwie komendy do wpisania (podmień `NAZWA_PACZKI` na wybraną):
 
 ```
-/plugin marketplace add __GH_USER__/claude-skills-kurs
+/plugin marketplace add Sztukamarketingu/claude-skills-kurs
 /plugin install NAZWA_PACZKI@claude-skills-kurs
 ```
 
@@ -74,7 +74,7 @@ nie idź dalej po cichu, zaproponuj tę drogę):
 
 > Spokojnie, jest druga droga. Skopiujemy skille ręcznie. Wpisz w terminalu:
 > ```
-> git clone https://github.com/__GH_USER__/claude-skills-kurs.git
+> git clone https://github.com/Sztukamarketingu/claude-skills-kurs.git
 > cp -r claude-skills-kurs/skills/* ~/.claude/skills/
 > ```
 > (To pobiera paczkę i kopiuje wszystkie skille do Twojego Claude Code.)

@@ -15,7 +15,7 @@ sam przywita Cię i przeprowadzi krok po kroku — zapyta czym się zajmujesz i 
 czego potrzebujesz.
 
 ```
-git clone https://github.com/__GH_USER__/claude-skills-kurs.git
+git clone https://github.com/Sztukamarketingu/claude-skills-kurs.git
 cd claude-skills-kurs
 claude
 ```
@@ -50,7 +50,7 @@ Pełna lista z opisami i przykładami: [`references/katalog-skilli.md`](referenc
 W Claude Code wpisz:
 
 ```
-/plugin marketplace add __GH_USER__/claude-skills-kurs
+/plugin marketplace add Sztukamarketingu/claude-skills-kurs
 /plugin install reklamy-pack@claude-skills-kurs
 ```
 
@@ -60,7 +60,7 @@ Code** (`/exit` i otwórz ponownie).
 ### Sposób 2 — kopiowanie plików
 
 ```
-git clone https://github.com/__GH_USER__/claude-skills-kurs.git
+git clone https://github.com/Sztukamarketingu/claude-skills-kurs.git
 cp -r claude-skills-kurs/skills/* ~/.claude/skills/
 ```
 
