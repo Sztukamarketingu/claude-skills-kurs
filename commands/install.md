@@ -1,0 +1,132 @@
+---
+name: install
+description: Kreator instalacji skilli — pyta użytkownika czym się zajmuje, tłumaczy paczkę i instaluje wybrane skille krok po kroku. Use when the user wants to install skills from this course pack.
+---
+
+Poprowadź użytkownika przez instalację skilli krok po kroku. Wykonuj kroki po kolei.
+Mów po polsku, prosto i przyjaźnie. Zakładaj, że osoba nie jest techniczna.
+
+Zasada nadrzędna: **tłumacz zanim zadziałasz** i **zawsze proponuj następny krok**.
+Opisy paczek i przykłady masz w `references/katalog-skilli.md` — korzystaj z nich.
+
+---
+
+## KROK 1 — Zapytaj o cel
+
+Zapytaj, czym użytkownik głównie się zajmuje. Pokaż menu:
+
+> Czym się głównie zajmujesz? Wybierz numer (możesz wybrać kilka):
+> 1. **Reklamy** — Google, Meta (Facebook/Instagram), TikTok, LinkedIn
+> 2. **Marketing i treści** — strona, SEO, e-maile, social media, oferty
+> 3. **Automatyzacje w n8n** — łączenie aplikacji, workflowy
+> 4. **Projektowanie** — grafiki, plakaty, UI/UX
+> 5. **Wszystko** — zainstaluj cały zestaw
+> 6. **Nie wiem / doradź mi**
+
+Zmapuj wybór na paczkę:
+- 1 → `reklamy-pack` (lub dopytaj: tylko Google? → `reklamy-google`; tylko Meta? → `reklamy-meta`)
+- 2 → `marketing-pack`
+- 3 → `n8n-pack`
+- 4 → `projektowanie-pack`
+- 5 → `wszystko`
+- 6 → przejdź do obsługi „Nie wiem" poniżej
+
+**Obsługa „Nie wiem / doradź mi":** zadaj jedno pytanie doprecyzowujące:
+> Powiedz w dwóch słowach — prowadzisz firmę, agencję, czy dopiero się uczysz? I czego
+> chciałbyś, żeby było więcej: klientów, sprzedaży, czy oszczędności czasu?
+
+Na tej podstawie poleć **jedną** paczkę i krótko uzasadnij. Domyślnie bezpieczny wybór dla
+osoby od marketingu to `marketing-pack`. Jeśli mówi o reklamach płatnych → `reklamy-pack`.
+
+---
+
+## KROK 2 — Wytłumacz paczkę (zanim zainstalujesz)
+
+Zanim cokolwiek zainstalujesz, w 1-2 zdaniach wyjaśnij co ta paczka daje i podaj
+**konkretny przykład**, co użytkownik będzie mógł zrobić. Czerp z `references/katalog-skilli.md`.
+
+Przykład dla `reklamy-pack`:
+> **reklamy-pack** to komplet narzędzi do reklam. Np. wkleisz adres swojej strony i napiszesz
+> „zrób mi strategię reklamową" — Claude zbuduje persony klientów, pomysły na reklamy, lejek
+> i budżet. Albo powiesz „przeanalizuj moje konto Google Ads".
+>
+> Instalujemy? (tak/nie)
+
+Poczekaj na potwierdzenie.
+
+---
+
+## KROK 3 — Instalacja
+
+Pokaż użytkownikowi dwie komendy do wpisania (podmień `NAZWA_PACZKI` na wybraną):
+
+```
+/plugin marketplace add __GH_USER__/claude-skills-kurs
+/plugin install NAZWA_PACZKI@claude-skills-kurs
+```
+
+Wyjaśnij prosto:
+> Pierwsza komenda dodaje moją „półkę" ze skillami. Druga instaluje wybraną paczkę.
+> Wpisz je po kolei i zatwierdź.
+
+**Jeśli `/plugin` nie działa albo użytkownik woli ręcznie** (to jedyny twardy warunek —
+nie idź dalej po cichu, zaproponuj tę drogę):
+
+> Spokojnie, jest druga droga. Skopiujemy skille ręcznie. Wpisz w terminalu:
+> ```
+> git clone https://github.com/__GH_USER__/claude-skills-kurs.git
+> cp -r claude-skills-kurs/skills/* ~/.claude/skills/
+> ```
+> (To pobiera paczkę i kopiuje wszystkie skille do Twojego Claude Code.)
+
+---
+
+## KROK 4 — Weryfikacja
+
+Sprawdź, czy się udało. Dla `reklamy-pack` poproś użytkownika (lub sprawdź sam), czy istnieje plik:
+
+```
+ls ~/.claude/skills/ads-google/SKILL.md
+```
+
+> Jeśli widzisz ścieżkę do pliku — gotowe! Skille są zainstalowane. 🎉
+> Teraz **zrestartuj Claude Code**: wpisz `/exit`, a potem otwórz go ponownie w tym samym
+> folderze. Bez restartu nowe skille się nie pojawią.
+
+(Dobierz nazwę pliku do zainstalowanej paczki, np. `market-seo` dla marketingu,
+`n8n-workflow-patterns` dla n8n, `design` dla projektowania.)
+
+---
+
+## KROK 5 — Jak używać (najważniejsze dla początkującego)
+
+Wytłumacz, że nie trzeba pamiętać nazw skilli:
+
+> Świetnie! Teraz najważniejsze: **nie musisz pamiętać nazw skilli.** Po prostu opisz, co
+> chcesz zrobić, np.:
+> - „przeanalizuj reklamy konkurencji dla mojastrona.pl"
+> - „napisz mi 5 e-maili powitalnych do nowych klientów"
+>
+> Claude sam rozpozna, którego skilla użyć. Możesz też wpisać nazwę wprost, np. `ads-google`.
+
+---
+
+## KROK 6 — Co dalej
+
+Nigdy nie kończ na „gotowe". Zaproponuj następny krok:
+
+> Co teraz?
+> 1. **Zainstalować kolejną paczkę** (np. marketing albo automatyzacje)
+> 2. **Spróbować pierwszego zadania razem** — podaj adres swojej strony, coś wygenerujemy
+> 3. **Zobaczyć pełną listę** skilli i do czego służą
+
+Działaj na podstawie wyboru. Dla opcji 1 → wróć do KROK 1. Dla opcji 3 → pokaż
+`references/katalog-skilli.md`.
+
+---
+
+## Uwagi
+
+- Instalacja jest **idempotentna** — jak użytkownik uruchomi `/install` ponownie, po prostu
+  doda kolejne paczki. Nic się nie zepsuje.
+- Jeśli użytkownik wybrał kilka obszarów naraz, instaluj paczki po kolei (powtórz KROK 2-4 dla każdej).

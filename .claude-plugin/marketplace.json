@@ -1,0 +1,261 @@
+{
+  "name": "claude-skills-kurs",
+  "owner": {
+    "name": "Tomasz Szwecki — Sztuka Marketingu",
+    "email": "kontakt@sztukamarketingu.pl"
+  },
+  "metadata": {
+    "description": "Gotowe umiejętności (skille) dla Claude Code dla osób od marketingu, reklamy i automatyzacji — bez znajomości kodu. Część kursu Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "reklamy-pack",
+      "description": "Komplet narzędzi do reklam płatnych: strategia, audyt kont, persony klientów, teksty i kreacje reklamowe, słowa kluczowe, lejki i budżety dla Google Ads, Meta (Facebook/Instagram), TikTok, LinkedIn, YouTube i Microsoft. Use whenever the user works on reklamy, kampanie, Google Ads, Meta Ads, ad strategy.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["reklamy", "ads", "google-ads", "meta-ads", "tiktok", "linkedin", "kampanie"],
+      "category": "marketing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ads",
+        "./skills/ads-audience",
+        "./skills/ads-audit",
+        "./skills/ads-budget",
+        "./skills/ads-competitor",
+        "./skills/ads-copy",
+        "./skills/ads-creative",
+        "./skills/ads-funnel",
+        "./skills/ads-google",
+        "./skills/ads-hooks",
+        "./skills/ads-keywords",
+        "./skills/ads-landing",
+        "./skills/ads-linkedin",
+        "./skills/ads-meta",
+        "./skills/ads-microsoft",
+        "./skills/ads-plan",
+        "./skills/ads-quick",
+        "./skills/ads-report-pdf",
+        "./skills/ads-strategy",
+        "./skills/ads-testing",
+        "./skills/ads-tiktok",
+        "./skills/ads-video",
+        "./skills/ads-youtube"
+      ]
+    },
+    {
+      "name": "marketing-pack",
+      "description": "Komplet narzędzi marketingowych: audyt strony, SEO, lejki sprzedażowe, optymalizacja stron lądowania, głos marki, copywriting, sekwencje e-maili, kalendarz social media, oferty dla klientów i raporty. Use whenever the user works on marketing, treści, SEO, lejek, copywriting, email marketing, social media.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["marketing", "seo", "copywriting", "email", "social-media", "lejek", "landing-page"],
+      "category": "marketing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/market",
+        "./skills/market-ads",
+        "./skills/market-audit",
+        "./skills/market-brand",
+        "./skills/market-competitors",
+        "./skills/market-copy",
+        "./skills/market-emails",
+        "./skills/market-funnel",
+        "./skills/market-landing",
+        "./skills/market-launch",
+        "./skills/market-proposal",
+        "./skills/market-report",
+        "./skills/market-report-pdf",
+        "./skills/market-seo",
+        "./skills/market-social"
+      ]
+    },
+    {
+      "name": "n8n-pack",
+      "description": "Pomocnicy do automatyzacji w n8n: pisanie kodu JavaScript i Python w nodach Code, składnia wyrażeń, konfiguracja nodów, wzorce workflowów i walidacja. Use whenever the user works on n8n, automatyzacje, workflow, nody, wyrażenia n8n.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["n8n", "automatyzacja", "workflow", "no-code", "integracje"],
+      "category": "automation",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/n8n-code-javascript",
+        "./skills/n8n-code-python",
+        "./skills/n8n-expression-syntax",
+        "./skills/n8n-mcp-tools-expert",
+        "./skills/n8n-node-configuration",
+        "./skills/n8n-validation-expert",
+        "./skills/n8n-workflow-patterns"
+      ]
+    },
+    {
+      "name": "projektowanie-pack",
+      "description": "Narzędzia do projektowania: wirtualny zespół projektowy do UI/UX, stron i komponentów (design) oraz tworzenie plakatów, grafik i sztuki w PNG/PDF (canvas-design). Use whenever the user works on projektowanie, UI, UX, grafika, plakat, design. UWAGA: skille pochodzą z zewnętrznych repozytoriów — patrz ATTRIBUTIONS.md.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["design", "ui", "ux", "grafika", "plakat", "canvas"],
+      "category": "design",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/design",
+        "./skills/canvas-design"
+      ]
+    },
+    {
+      "name": "research-pack",
+      "description": "Narzędzia do badań i ulepszania skilli: systematyczne badania internetowe z weryfikacją wielu źródeł (general-research) oraz ulepszanie istniejących skilli (general-skill-upgrader). Use whenever the user works on badania, research, analiza, ulepszanie skilli.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["research", "badania", "analiza", "skille"],
+      "category": "productivity",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/general-research",
+        "./skills/general-skill-upgrader"
+      ]
+    },
+    {
+      "name": "wszystko",
+      "description": "Cały zestaw skilli naraz: reklamy + marketing + n8n + projektowanie + badania. Dla osób, które chcą mieć wszystko od razu. Use when the user wants every skill installed at once.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["wszystko", "komplet", "marketing", "reklamy", "n8n", "design"],
+      "category": "marketing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ads",
+        "./skills/ads-audience",
+        "./skills/ads-audit",
+        "./skills/ads-budget",
+        "./skills/ads-competitor",
+        "./skills/ads-copy",
+        "./skills/ads-creative",
+        "./skills/ads-funnel",
+        "./skills/ads-google",
+        "./skills/ads-hooks",
+        "./skills/ads-keywords",
+        "./skills/ads-landing",
+        "./skills/ads-linkedin",
+        "./skills/ads-meta",
+        "./skills/ads-microsoft",
+        "./skills/ads-plan",
+        "./skills/ads-quick",
+        "./skills/ads-report-pdf",
+        "./skills/ads-strategy",
+        "./skills/ads-testing",
+        "./skills/ads-tiktok",
+        "./skills/ads-video",
+        "./skills/ads-youtube",
+        "./skills/market",
+        "./skills/market-ads",
+        "./skills/market-audit",
+        "./skills/market-brand",
+        "./skills/market-competitors",
+        "./skills/market-copy",
+        "./skills/market-emails",
+        "./skills/market-funnel",
+        "./skills/market-landing",
+        "./skills/market-launch",
+        "./skills/market-proposal",
+        "./skills/market-report",
+        "./skills/market-report-pdf",
+        "./skills/market-seo",
+        "./skills/market-social",
+        "./skills/n8n-code-javascript",
+        "./skills/n8n-code-python",
+        "./skills/n8n-expression-syntax",
+        "./skills/n8n-mcp-tools-expert",
+        "./skills/n8n-node-configuration",
+        "./skills/n8n-validation-expert",
+        "./skills/n8n-workflow-patterns",
+        "./skills/design",
+        "./skills/canvas-design",
+        "./skills/general-research",
+        "./skills/general-skill-upgrader"
+      ]
+    },
+    {
+      "name": "reklamy-google",
+      "description": "Tylko reklamy Google: strateg reklam, głęboka analiza Google Ads i strategia słów kluczowych. Dla osób skupionych wyłącznie na Google. Use when the user works only on Google Ads.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["google-ads", "reklamy", "ppc", "keywords"],
+      "category": "marketing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ads",
+        "./skills/ads-google",
+        "./skills/ads-keywords"
+      ]
+    },
+    {
+      "name": "reklamy-meta",
+      "description": "Tylko reklamy Meta (Facebook/Instagram): strateg reklam, głęboka analiza Meta Ads i generowanie kreacji. Dla osób skupionych na Facebooku i Instagramie. Use when the user works only on Meta/Facebook/Instagram Ads.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Tomasz Szwecki — Sztuka Marketingu",
+        "email": "kontakt@sztukamarketingu.pl"
+      },
+      "homepage": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "repository": "https://github.com/__GH_USER__/claude-skills-kurs",
+      "license": "MIT",
+      "keywords": ["meta-ads", "facebook", "instagram", "reklamy", "kreacje"],
+      "category": "marketing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ads",
+        "./skills/ads-meta",
+        "./skills/ads-creative"
+      ]
+    }
+  ]
+}
