@@ -22,6 +22,9 @@ claude
 
 Po otwarciu po prostu napisz **„zaczynamy"** — resztą zajmie się asystent. 🪄
 
+> 📘 **Pierwszy raz?** Pełna instrukcja krok po kroku (ze sprawdzeniem wymagań: git i Python)
+> jest w pliku [`INSTRUKCJA.md`](INSTRUKCJA.md).
+
 ---
 
 ## 📦 Co jest w środku — paczki tematyczne

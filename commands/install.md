@@ -11,6 +11,36 @@ Opisy paczek i przykłady masz w `references/katalog-skilli.md` — korzystaj z 
 
 ---
 
+## KROK 0 — Sprawdź wymagania (zrób to sam, po cichu)
+
+Zanim zaczniesz, sprawdź czy komputer ma potrzebne narzędzia. Uruchom po cichu (nie pokazuj
+komend, pokaż tylko wynik prostym językiem):
+
+```
+git --version
+python3 --version
+```
+
+**`git`** — potrzebny do pobrania paczki. Jeśli go brak:
+> Brakuje jednego darmowego narzędzia (`git`) do pobrania paczki. Na Macu zwykle wystarczy
+> wpisać w Terminalu `xcode-select --install` i potwierdzić. Na Windows pobierz z git-scm.com.
+> Daj znać, gdy gotowe — wrócimy do instalacji.
+
+(Jeśli `git` jest — nie wspominaj o nim, idź dalej.)
+
+**`python3`** — potrzebny tylko do *mocniejszych* funkcji: raporty **PDF**, analiza stron na
+żywo i zrzuty ekranu. Większość skilli (teksty, strategie, pomysły) działa **bez** Pythona.
+- Jeśli `python3` **jest** → super, wszystko zadziała.
+- Jeśli **go brak** → nie blokuj instalacji. Powiedz spokojnie:
+  > Wszystko podstawowe zadziała od razu. Do raportów PDF i analizy stron na żywo przyda się
+  > dodatkowo darmowy Python — możesz go doinstalować teraz lub później ze strony python.org
+  > (wersja 3.9 lub nowsza). Chcesz instalować skille teraz, a Pythonem zająć się później?
+
+Nie zatrzymuj się na Pythonie — to opcjonalne. Zatrzymaj się tylko, jeśli brakuje `git`
+(bez niego nie pobierzesz paczki ścieżką ręczną; przez `/plugin` git nie jest potrzebny).
+
+---
+
 ## KROK 1 — Zapytaj o cel
 
 Zapytaj, czym użytkownik głównie się zajmuje. Pokaż menu:
@@ -130,3 +160,7 @@ Działaj na podstawie wyboru. Dla opcji 1 → wróć do KROK 1. Dla opcji 3 → 
 - Instalacja jest **idempotentna** — jak użytkownik uruchomi `/install` ponownie, po prostu
   doda kolejne paczki. Nic się nie zepsuje.
 - Jeśli użytkownik wybrał kilka obszarów naraz, instaluj paczki po kolei (powtórz KROK 2-4 dla każdej).
+- **Funkcje PDF / analiza stron na żywo (tylko `reklamy-pack` i `marketing-pack`):** jeśli
+  użytkownik ma Python i chce raportów PDF lub analizy stron, doinstaluj biblioteki:
+  `pip3 install -r ~/.claude/skills/ads/requirements.txt` (przy błędzie dodaj `--user`).
+  To opcjonalne — proponuj dopiero, gdy użytkownik zechce tych funkcji.
