@@ -88,6 +88,21 @@ Poczekaj na potwierdzenie.
 
 ## KROK 3 — Instalacja
 
+Instalacja wygląda inaczej w zależności od tego, **gdzie użytkownik ma otwartego Claude**.
+Zanim cokolwiek podasz, zadaj jedno krótkie pytanie:
+
+> Ostatnia rzecz przed instalacją — gdzie masz teraz otwartego Claude?
+> 1. **W terminalu** — czarne okno, w którym wpisałeś `claude`
+> 2. **W aplikacji Claude Code** — zwykłe okno programu na komputerze
+
+Jeśli użytkownik nie wie, którą ma wersję, zapytaj prościej: *„Widzisz czarne okno z tekstem,
+czy normalne okno programu z polem do pisania?"* Czarne okno → wariant A. Normalne okno
+programu → wariant B.
+
+---
+
+### Wariant A — Claude Code w terminalu
+
 Pokaż użytkownikowi dwie komendy do wpisania (podmień `NAZWA_PACZKI` na wybraną):
 
 ```
@@ -99,17 +114,46 @@ Wyjaśnij prosto:
 > Pierwsza komenda dodaje moją „półkę" ze skillami. Druga instaluje wybraną paczkę.
 > Wpisz je po kolei i zatwierdź.
 
-**Jeśli `/plugin` nie działa albo użytkownik woli ręcznie** (to jedyny twardy warunek —
-nie idź dalej po cichu, zaproponuj tę drogę):
+---
 
-> Spokojnie, jest druga droga. Skopiujemy skille ręcznie. Wpisz w terminalu:
+### Wariant B — aplikacja Claude Code na komputerze
+
+**Uwaga: komenda `/plugin` tutaj nie zadziała.** W oknie czatu aplikacji jej po prostu nie ma —
+istnieje wyłącznie w Claude Code uruchomionym w terminalu. Nie proponuj jej w tym wariancie.
+
+Zamiast tego **zainstaluj paczkę sam**. Użytkownik nie musi nic wpisywać ani nigdzie się
+przełączać. Uruchom po kolei (podmień `NAZWA_PACZKI`):
+
+```
+claude plugin marketplace add Sztukamarketingu/claude-skills-kurs
+claude plugin install NAZWA_PACZKI@claude-skills-kurs
+```
+
+To zwykłe komendy powłoki, nie slash-komendy — instalują do zakresu użytkownika (`user`),
+czyli paczka będzie dostępna we wszystkich projektach.
+
+Powiedz, co się dzieje:
+> Dodaję moją „półkę" ze skillami i instaluję paczkę **NAZWA_PACZKI**. Chwilkę to potrwa.
+
+Gdyby nie udało się uruchomić tego samodzielnie, poproś użytkownika, żeby wpisał te same
+dwie komendy we **wbudowanym terminalu aplikacji** (menu *Views → Terminal*, albo skrót Ctrl + `` ` ``).
+To ten sam program, tylko inne okienko — nigdzie nie musi wychodzić.
+
+---
+
+### Jeśli żadna droga nie zadziała
+
+Nie idź dalej po cichu — zaproponuj kopiowanie ręczne:
+
+> Spokojnie, jest jeszcze jedna droga. Skopiujemy skille ręcznie. Wpisz w terminalu:
 > ```
 > git clone https://github.com/Sztukamarketingu/claude-skills-kurs.git
 > cp -r claude-skills-kurs/skills/* ~/.claude/skills/
 > ```
-> (To pobiera paczkę i kopiuje wszystkie skille do Twojego Claude Code.)
+> (To pobiera paczkę i kopiuje skille do Twojego Claude Code.)
 
----
+Uprzedź uczciwie: ta droga kopiuje **wszystkie 49** skilli, nie tylko wybraną paczkę.
+Używaj jej dopiero, gdy dwie poprzednie zawiodą.
 
 ## KROK 4 — Weryfikacja
 
@@ -120,8 +164,16 @@ ls ~/.claude/skills/ads-google/SKILL.md
 ```
 
 > Jeśli widzisz ścieżkę do pliku — gotowe! Skille są zainstalowane. 🎉
-> Teraz **zrestartuj Claude Code**: wpisz `/exit`, a potem otwórz go ponownie w tym samym
-> folderze. Bez restartu nowe skille się nie pojawią.
+
+Potem wyjaśnij restart — **użyj opisu z tego wariantu, który użytkownik wybrał w KROKU 3**:
+
+- **Wariant A (terminal):**
+  > Zrestartuj Claude Code: wpisz `/exit`, a potem ponownie `claude` w tym samym folderze.
+  > Bez restartu nowe skille się nie pojawią.
+
+- **Wariant B (aplikacja):**
+  > Zacznij nową rozmowę w tym samym folderze — nowe skille pojawią się od razu. Możesz też
+  > wpisać w polu wiadomości `/reload-plugins`, żeby przeładować je bez zaczynania od nowa.
 
 (Dobierz nazwę pliku do zainstalowanej paczki, np. `market-seo` dla marketingu,
 `n8n-workflow-patterns` dla n8n, `design` dla projektowania.)
@@ -158,7 +210,8 @@ Działaj na podstawie wyboru. Dla opcji 1 → wróć do KROK 1. Dla opcji 3 → 
 ## Uwagi
 
 - Instalacja jest **idempotentna** — jak użytkownik uruchomi `/install` ponownie, po prostu
-  doda kolejne paczki. Nic się nie zepsuje.
+  doda kolejne paczki. Nic się nie zepsuje. Ponowne `claude plugin marketplace add` też jest
+  bezpieczne — po prostu odświeża półkę.
 - Jeśli użytkownik wybrał kilka obszarów naraz, instaluj paczki po kolei (powtórz KROK 2-4 dla każdej).
 - **Funkcje PDF / analiza stron na żywo (tylko `reklamy-pack` i `marketing-pack`):** jeśli
   użytkownik ma Python i chce raportów PDF lub analizy stron, doinstaluj biblioteki:

@@ -64,6 +64,26 @@ przykładzie (patrz `references/katalog-skilli.md`). Dla opcji 3 → pokaż kata
 - `/install` — kreator instalacji: pyta o cel, tłumaczy paczkę i instaluje wybrane skille.
   Uruchamiaj go sam, gdy użytkownik chce zacząć.
 
+Komenda jest zdefiniowana w `.claude/commands/install.md` i ładuje się automatycznie, gdy ten
+folder jest otwarty jako projekt. Gdyby z jakiegoś powodu nie była dostępna, po prostu przeczytaj
+ten plik i wykonaj opisane w nim kroki — efekt jest ten sam.
+
+---
+
+## Dwa środowiska — pilnuj, w którym jest użytkownik
+
+Paczkę instaluje się inaczej w zależności od tego, gdzie użytkownik ma otwartego Claude.
+**Nie zakładaj z góry** — kreator `/install` pyta o to wprost w KROKU 3.
+
+- **Claude Code w terminalu** — działa `/plugin marketplace add` i `/plugin install`.
+  To droga sprawdzona i opisana w README.
+- **Aplikacja Claude Code na komputerze** — komendy `/plugin` **tam nie ma**. Instalujesz sam,
+  komendami powłoki `claude plugin marketplace add …` i `claude plugin install …`, albo prosisz
+  użytkownika o wpisanie ich we wbudowanym terminalu aplikacji (*Views → Terminal*).
+
+Nigdy nie podawaj użytkownikowi w aplikacji komendy `/plugin` — odbije się od niej i straci
+zaufanie do reszty instrukcji.
+
 ---
 
 ## Skąd brać treść wyjaśnień

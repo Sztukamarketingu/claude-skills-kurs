@@ -22,6 +22,11 @@ claude
 
 Po otwarciu po prostu napisz **„zaczynamy"** — resztą zajmie się asystent. 🪄
 
+Jeśli pracujesz w **aplikacji Claude Code** (zwykłe okno programu, nie terminal): pobierz
+paczkę powyższymi komendami, a potem otwórz folder `claude-skills-kurs` jako projekt
+w aplikacji i napisz **„zaczynamy"**. Asystent sam rozpozna, że jesteś w aplikacji,
+i poprowadzi Cię właściwą drogą. Szczegóły niżej: [Instalacja w aplikacji](#-instalacja-w-aplikacji-claude-code).
+
 > 📘 **Pierwszy raz?** Pełna instrukcja krok po kroku (ze sprawdzeniem wymagań: git i Python)
 > jest w pliku [`INSTRUKCJA.md`](INSTRUKCJA.md).
 
@@ -48,7 +53,7 @@ Pełna lista z opisami i przykładami: [`references/katalog-skilli.md`](referenc
 
 ## 🛠️ Instalacja ręczna (dwa sposoby)
 
-### Sposób 1 — przez `/plugin` (zalecany)
+### Sposób 1 — przez `/plugin` (w Claude Code uruchomionym **w terminalu**)
 
 W Claude Code wpisz:
 
@@ -60,6 +65,10 @@ W Claude Code wpisz:
 (Zamień `reklamy-pack` na dowolną paczkę z tabeli powyżej.) Po instalacji **zrestartuj Claude
 Code** (`/exit` i otwórz ponownie).
 
+> ⚠️ Komenda `/plugin` działa **tylko w Claude Code uruchomionym w terminalu**. W oknie czatu
+> aplikacji Claude Code jej nie ma — tam użyj sposobu opisanego w sekcji
+> [Instalacja w aplikacji](#-instalacja-w-aplikacji-claude-code).
+
 ### Sposób 2 — kopiowanie plików
 
 ```
@@ -68,6 +77,34 @@ cp -r claude-skills-kurs/skills/* ~/.claude/skills/
 ```
 
 To skopiuje **wszystkie** skille do Twojego Claude Code. Zrestartuj Claude Code, żeby się załadowały.
+
+---
+
+## 💻 Instalacja w aplikacji Claude Code
+
+Jeśli używasz **aplikacji Claude Code** na komputerze (zwykłe okno programu, nie czarne okno
+terminala), komenda `/plugin` jest niedostępna. Masz dwie drogi — obie równie dobre.
+
+### Droga 1 — niech zrobi to za Ciebie asystent (najprościej)
+
+Otwórz folder `claude-skills-kurs` jako projekt w aplikacji i napisz **„zaczynamy"**.
+Asystent zapyta, czym się zajmujesz, i **zainstaluje wybraną paczkę sam** — nic nie wpisujesz.
+
+### Droga 2 — dwie komendy we wbudowanym terminalu
+
+Otwórz wbudowany terminal aplikacji (menu *Views → Terminal*, albo skrót Ctrl + `` ` ``)
+i wpisz:
+
+```
+claude plugin marketplace add Sztukamarketingu/claude-skills-kurs
+claude plugin install reklamy-pack@claude-skills-kurs
+```
+
+To **komendy powłoki**, nie slash-komendy — dlatego działają wszędzie, również w aplikacji.
+Zamień `reklamy-pack` na wybraną paczkę.
+
+Po instalacji zacznij nową rozmowę w tym samym folderze (albo wpisz `/reload-plugins`
+w polu wiadomości), żeby nowe skille się pojawiły.
 
 ---
 

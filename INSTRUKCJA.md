@@ -80,6 +80,35 @@ w tym samym folderze. To konieczne, żeby nowe skille się załadowały.
 
 ---
 
+## 💻 A jeśli używasz aplikacji Claude Code, nie terminala?
+
+Powyższa instrukcja opisuje **Claude Code w terminalu** (czarne okno). Jeśli pracujesz
+w **aplikacji Claude Code** — zwykłym oknie programu z polem do pisania — zmieniają się
+dwie rzeczy.
+
+**1. Jak otworzyć paczkę.** Pobierz ją tak jak w Kroku 1 (te trzy linijki wpisz
+we wbudowanym terminalu aplikacji: menu *Views → Terminal*, albo skrót Ctrl + `` ` ``).
+Potem otwórz folder `claude-skills-kurs` jako projekt w aplikacji i napisz **„zaczynamy"**.
+
+**2. Jak przebiega instalacja.** Komenda `/plugin` w aplikacji **nie istnieje** — jest tylko
+w wersji terminalowej. Asystent o tym wie: zapyta, gdzie pracujesz, i w aplikacji
+**zainstaluje paczkę za Ciebie**, bez wpisywania komend.
+
+Gdybyś chciał zrobić to sam, wpisz we wbudowanym terminalu:
+
+```
+claude plugin marketplace add Sztukamarketingu/claude-skills-kurs
+claude plugin install reklamy-pack@claude-skills-kurs
+```
+
+(Zamień `reklamy-pack` na swoją paczkę.) To komendy powłoki, nie slash-komendy — dlatego
+działają również w aplikacji.
+
+**3. Restart.** Zamiast `/exit` po prostu zacznij nową rozmowę w tym samym folderze.
+Możesz też wpisać `/reload-plugins` w polu wiadomości — przeładuje skille od razu.
+
+---
+
 ## ▶️ Jak używać skilli
 
 **Nie musisz pamiętać nazw.** Po prostu opisz, co chcesz zrobić, np.:
@@ -98,14 +127,16 @@ Claude sam wybierze właściwy skill. 🎯
 |---|---|
 | `command not found: git` | Zainstaluj git (patrz Krok 0, pkt 2) |
 | `command not found: claude` | Zainstaluj Claude Code (Krok 0, pkt 1) |
-| Skille się nie pojawiły | Zrestartuj Claude Code: `/exit`, potem `claude` |
+| Skille się nie pojawiły | Terminal: `/exit`, potem `claude`. Aplikacja: nowa rozmowa albo `/reload-plugins` |
+| `/plugin` — nie ma takiej komendy | Jesteś w aplikacji, nie w terminalu. Patrz sekcja „A jeśli używasz aplikacji Claude Code" |
 | Chcę raporty PDF, a nie działają | Doinstaluj Python (Krok 0, pkt 3), potem poproś asystenta o instalację bibliotek |
 
 ---
 
 ## 🔧 Dla zaawansowanych: instalacja przez `/plugin`
 
-Jeśli wolisz pominąć asystenta, w Claude Code możesz wpisać wprost:
+Jeśli wolisz pominąć asystenta, w Claude Code **uruchomionym w terminalu** możesz wpisać wprost
+(w aplikacji użyj komend `claude plugin …` z sekcji wyżej):
 
 ```
 /plugin marketplace add Sztukamarketingu/claude-skills-kurs
